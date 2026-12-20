@@ -730,8 +730,7 @@ const catchBlock = async (rarePokemonList, rareGirlPokemonList, rareBoyPokemonLi
         isPokemonInList(opponentName, catchPokemonList) ||
         isShiny(opponentName) ||
         (boy && isPokemonInList(opponentName, rareGirlPokemonList)) ||
-        (girl && isPokemonInList(opponentName, rareBoyPokemonList)) ||
-        (IS_FAIR && isPokemonInList(opponentName, fairPokemonList))
+        (girl && isPokemonInList(opponentName, rareBoyPokemonList))
     ) {
         await catchPokemon(falseAttackPokemonImgName, hypnosisPokemonImgName);
         return true;

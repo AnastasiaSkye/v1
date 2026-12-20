@@ -120,16 +120,6 @@ const getAccountName = () => (
     document.querySelector('li.auth-link').querySelector('a').textContent.trim()
 )
 
-const getClockText = () => document.querySelector('a#clock').textContent;
-
-const getTooltip = () => (
-    Array.from(document.querySelectorAll('.tpd-tooltip')).find(el => el.style?.['display'] !== 'none')
-)
-
-const getChooseHeader = () => (
-    document.querySelector('div.chooseBoxContent')?.querySelector('h3')?.textContent
-)
-
 const getChooses = () => (
     Array.from(document.querySelectorAll(CHOOSE_CARD_SELECTOR))
 )
@@ -205,8 +195,6 @@ const buyInMarket = async (name) => {
 const getLocation = () => document.querySelector('div.miName')?.textContent;
 
 const getMoveButtons = () => Array.from(document.querySelectorAll('div.loc-move'));
-
-const isSurfScreen = () => document.querySelector('div.surf-screen');
 
 const getMove = (path) => (
     findElementByText('div.loc-move', path)
@@ -369,24 +357,6 @@ const goTo = async (location = 'Адемонт', checkRegion) => {
         return;
     }
 
-    if (currentMap === FAIR && !isLocationInMap(FAIR, location)) {
-        await goTo(FAIR_LOCATION, checkRegion);
-        await go(['Покинуть ярмарку']);
-        await goTo(location, true);
-
-        return;
-    }
-
-    if (currentMap !== FAIR && isLocationInMap(FAIR, location)) {
-        await goTo('Адемонт', checkRegion);
-        await go(['Мастер телепортации']);
-        await clickNext();
-        await clickOn('Ярмарка');
-        await goTo(location, true);
-
-        return;
-    }
-
     console.log('Невозможно попасть в', location);
 };
 
@@ -403,14 +373,6 @@ const goToPokemonCenter = async () => {
         }
     }
     await go(resultPath);
-}
-
-const goToFair = async () => {
-    if (getLocation() !== FAIR_LOCATION) {
-        await stopBattle();
-
-        await goTo(FAIR_LOCATION, true);
-    }
 }
 
 // ~~~~~~~~~~ Команда ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -890,53 +852,41 @@ const givePokemon = async (name) => {
     }
     await selectPokemonByImgName(name, true);
 }
-// ~~~~~~~~~~ Чат ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-const openChat = async (name) => {
-    findElementByText('.tips-right', name).click();
-    while (!Boolean(document.querySelector('span#chatName')?.textContent.includes(name))) {
-        await sleep(SHORT_DELAY);
-    }
-}
-
-const getClanChat = () => (
-    Array.from(document.querySelectorAll('div#clanChat .c-msg'))
-        .reverse()
-        .filter(el => el.querySelector('strong').textContent !== getAccountName())
-        .map(el => {
-            const players = el.querySelectorAll('strong')
-            return {
-                id: el.id,
-                message: el.querySelector('span').textContent.toLowerCase().split(' '),
-                isToMe: players.length === 2 && players[1].textContent === getAccountName()
-            }
-        })
-)
-
-const HI_MESSAGES = ['привет', 'ку', 'салам', 'добрый', 'доброе', 'кря', 'ведьма', 'ведьмы', 'ведьме', 'ведьму', 'спокойной']
-
-const handleMessage = async () => {
-    await waitStartGame();
-
-    await openChat('Клан');
-
-    const notifiedMessages = new Set();
-
+const getPokemonId = async () => {
+    const result = [];
     while (true) {
-        const chat = getClanChat();
+        const pokemonList = getPokemonListInNursery();
+        for (let pokemon of pokemonList) {
+            const gencode = getGencodeInNursery(pokemon);
+            const { hasNoGenes } = getGencodeInfo(gencode, 26);
 
-        for (const { id, message, isToMe } of chat) {
-            if (!notifiedMessages.has(id) &&
-                (HI_MESSAGES.some(msg => message.includes(msg)) || isToMe)) {
-                notifiedMessages.add(id);
-                playNewMessageAlert();
-                break;
+            if (!hasNoGenes) {
+                pokemon.click();
+                while (!isDisplay('div.previewpc')) {
+                    await sleep(SHORT_DELAY);
+                }
+                const text = document.querySelector('.pc-card-body').textContent;
+                result.push(text.slice(text.indexOf('ID: ') + 4, text.indexOf('Забрать')));
+                document.querySelector('div.pc-cancel').click();
+                while (isDisplay('div.previewpc')) {
+                    await sleep(SHORT_DELAY);
+                }
             }
         }
+        const next = getNext();
 
-        await sleep(1000);
+        if (!next) {
+            break;
+        }
+
+        next.click();
+        await waitLoading();
     }
+
+    console.log(JSON.stringify(result))
 }
+
 
 // ~~~~~~~~~~ Окно ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

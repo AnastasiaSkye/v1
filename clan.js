@@ -13,6 +13,8 @@ const CURRENT_QUEST_SELECTOR = 'div.contract-choice';
 const TIME_SELECTOR = '#cc-contract tt';
 const QUEST_BUTTON_SELECTOR = 'a.contract-button';
 
+const TIME_PATTERN = /(?:(\d+)\s*ч\.)?\s*(?:(\d+)\s*мин\.)?\s*(?:(\d+)\s*сек\.)?/;
+
 const getDelay = () => {
     const [, hours = 0, minutes = 0, seconds = 0] =
         document.querySelector(TIME_SELECTOR).textContent.match(TIME_PATTERN);

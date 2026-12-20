@@ -26,8 +26,6 @@ const POKEMON_TEAM = 'Команда покемонов';
 const SALESMAN = 'Продавец';
 const CASH_REGISTER = 'Касса';
 
-const TIME_PATTERN = /(?:(\d+)\s*ч\.)?\s*(?:(\d+)\s*мин\.)?\s*(?:(\d+)\s*сек\.)?/;
-
 const CONFIRM_BUTTON_SELECTOR = 'button.alertable-ok';
 const START_GAME_BUTTON_SELECTOR = 'button#playbtn';
 const CHOOSE_CARD_SELECTOR = 'div.choosecard';
@@ -54,38 +52,9 @@ const HARD_TO_CATCH_POKEMON_LIST = ['Глайгер', 'Риолу'];
 const FALSE_ATTACK_IMMUNE_POKEMON_LIST = ['Гастли', 'Хонтер'];
 const TOXIC_ATTACK_IMMUNE_POKEMON_LIST = ['Оддиш'];
 
-const IS_FAIR = false;
-const FAIR_LOCATION = 'Ярмарочная площадка';
-const FAIR_POKEMON_LIST = [
-    'Зигзагун', 'Тэйллоу', 'Гравелер', 'Чатот' , 'Манки', 'Сурскит',
-    'Шинкс', 'Люксио', 'Гастродон', 'Венонат', 'Волторб', 'Барбоч', 'Мэджикарп',
-    'Скитти', 'Бидрилл',
-    'Анноун',
-];
+const FAIR_POKEMON_LIST = [];
 
-const POKEMON_CENTER_NAMES = [
-    'Покецентр', 'Больница', FAIR_LOCATION, 'Дикая охота', 'Дорога чемпиона'
-];
-
-const SKITTY = {
-    name: 'Скитти',
-    number: '300',
-    attack: 'Двойная пощёчина',
-    maxLvl: 15,
-    imgName: 'skitty',
-}
-
-const BEEDRILL = {
-    name: 'Бидрилл',
-    number: '015',
-    attack: 'Двойное жало',
-    imgName: 'beedrill',
-}
-
-const SHOOTING_RANGE = {
-    name: 'Тир',
-    lvl: 36
-}
+const POKEMON_CENTER_NAMES = ['Покецентр', 'Больница'];
 
 const EVOLVED_POKEMON_NAME = {
     'Пичу': 'Пикачу',
@@ -102,6 +71,8 @@ const EVOLVED_POKEMON_NAME = {
     'Сваблу': 'Ливанни',
     'Шинкс': 'Люксио' // Для ярмарки
 };
+
+const GENES = ['H', 'A', 'D', 'SA', 'SD', 'S'];
 
 const TYPES = {
     Normal: 'Нормальный',
@@ -3361,156 +3332,8 @@ const STONE = [
     }
 ];
 
-const FAIR = [
-    {
-        'id': 1,
-        'name': 'Ярмарочная площадка',
-        'connections': [
-            {
-                'label': 'Парк развлечений',
-                'targetId': 2
-            },
-            {
-                'label': 'Музей истории',
-                'targetId': 3
-            },
-            {
-                'label': 'Игротека',
-                'targetId': 1
-            },
-            {
-                'label': 'Бойцовский клуб',
-                'targetId': 4
-            },
-            {
-                'label': 'Лаборатория',
-                'targetId': 5
-            },
-            {
-                'label': 'Обменный пункт',
-                'targetId': 1
-            },
-            {
-                'label': 'Торговая зона',
-                'targetId': 1
-            }
-        ]
-    },
-    {
-        'id': 2,
-        'name': 'Парк развлечений',
-        'connections': [
-            {
-                'label': 'Ярмарочная площадка',
-                'targetId': 1
-            },
-            {
-                'label': 'Цирк',
-                'targetId': 6
-            },
-            {
-                'label': 'Тир',
-                'targetId': 7
-            }
-        ]
-    },
-    {
-        'id': 3,
-        'name': 'Музей истории',
-        'connections': [
-            {
-                'label': 'Ярмарочная площадка',
-                'targetId': 1
-            }
-        ]
-    },
-    {
-        'id': 4,
-        'name': 'Бойцовский клуб',
-        'connections': [
-            {
-                'label': 'Ярмарочная площадка',
-                'targetId': 1
-            },
-            {
-                'label': 'Дикая охота',
-                'targetId': 8
-            },
-            {
-                'label': 'Дорога чемпиона',
-                'targetId': 9
-            }
-        ]
-    },
-    {
-        'id': 5,
-        'name': 'Лаборатория',
-        'connections': [
-            {
-                'label': 'Ярмарочная площадка',
-                'targetId': 1
-            }
-        ]
-    },
-    {
-        'id': 6,
-        'name': 'Цирк',
-        'connections': [
-            {
-                'label': 'Парк развлечений',
-                'targetId': 2
-            }
-        ]
-    },
-    {
-        'id': 7,
-        'name': 'Тир',
-        'connections': [
-            {
-                'label': 'Парк развлечений',
-                'targetId': 2
-            }
-        ]
-    },
-    {
-        'id': 8,
-        'name': 'Дикая охота',
-        'connections': [
-            {
-                'label': 'Бойцовский клуб',
-                'targetId': 4
-            },
-            {
-                'label': 'Склад',
-                'targetId': 10
-            }
-        ]
-    },
-    {
-        'id': 9,
-        'name': 'Дорога чемпиона',
-        'connections': [
-            {
-                'label': 'Бойцовский клуб',
-                'targetId': 4
-            }
-        ]
-    },
-    {
-        'id': 10,
-        'name': 'Склад',
-        'connections': [
-            {
-                'label': 'Дикая охота',
-                'targetId': 8
-            },
-        ]
-    },
-];
-
 // {Record<string, Object[] | Record<string, Object[]>>}
 const REGIONS = {
-    'Ярмарка': FAIR,
     'Канто': KANTO,
     'Алола': {
         ULAULA,
