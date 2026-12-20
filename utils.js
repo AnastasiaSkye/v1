@@ -858,10 +858,10 @@ const getPokemonId = async () => {
     while (true) {
         const pokemonList = getPokemonListInNursery();
         for (let pokemon of pokemonList) {
-            const gencode = getGencodeInNursery(pokemon);
-            const { hasNoGenes } = getGencodeInfo(gencode, 26);
+            //const gencode = getGencodeInNursery(pokemon);
+            //const { hasNoGenes } = getGencodeInfo(gencode, 26);
 
-            if (!hasNoGenes) {
+            //if (!hasNoGenes) {
                 pokemon.click();
                 while (!isDisplay('div.previewpc')) {
                     await sleep(SHORT_DELAY);
@@ -872,7 +872,7 @@ const getPokemonId = async () => {
                 while (isDisplay('div.previewpc')) {
                     await sleep(SHORT_DELAY);
                 }
-            }
+            //}
         }
         const next = getNext();
 
